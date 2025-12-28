@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "service-offline",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,6 +9,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^5.2.11",
+    "@studiocms/ui": "1.0.0-beta.4",
+    "@iconify-json/simple-icons": "^1.2.63",
     "astro": "^5.16.6"
   }
 }

@@ -1,16 +1,138 @@
 ---
+import { Card } from "studiocms:ui/components/card";
+import Layout from "../layouts/Layout.astro";
+import type { AvailableIcons } from "studiocms:ui/icons";
+import { Icon } from "studiocms:ui/components/icon";
+import { Button } from "studiocms:ui/components/button";
 
+// This page is designed to be a simple offline page for when StudioCMS servers are down.
+
+const quickLinks = [
+	{
+		href: "https://github.com/withstudiocms",
+		label: "GitHub",
+		icon: "github",
+	},
+	{ href: "https://chat.studiocms.dev", label: "Discord", icon: "discord" },
+	{
+		href: "https://x.com/withstudiocms",
+		label: "Twitter / X",
+		icon: "twitter",
+	},
+	{
+		href: "https://bsky.app/profile/studiocms.dev",
+		label: "BlueSky",
+		icon: "bluesky",
+	},
+];
+
+const iconMap: Record<string, AvailableIcons> = {
+	github: "simple-icons:github",
+	discord: "simple-icons:discord",
+	twitter: "simple-icons:twitter",
+	bluesky: "simple-icons:bluesky",
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+	<Card class="container-screen prose">
+		<div class="logo-banner">
+			<img
+				src="https://cdn.studiocms.dev/favicon-light.png"
+				alt="StudioCMS Logo"
+			/>
+			<h1>Service temporarily Unavailable</h1>
+		</div>
+
+		<span>
+			We're currently experiencing technical difficulties and our services
+			are temporarily unavailable. Please check back later or reach out
+			through one of the links below for updates.
+		</span>
+
+		<div class="quick-links-container">
+			<h2>Quick Links</h2>
+			<div class="quick-links-list">
+				{
+					quickLinks.map((link) => (
+						<Button
+							as="a"
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							variant="outlined"
+							size="md"
+							color="primary"
+						>
+							<Icon
+								name={iconMap[link.icon]}
+								width={16}
+								height={16}
+							/>
+							{link.label}
+						</Button>
+					))
+				}
+			</div>
+		</div>
+	</Card>
+
+	<style is:global>
+		.container-screen {
+			height: 100%;
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			padding: 2rem;
+			box-sizing: border-box;
+			width: fit-content;
+			margin: 1rem auto 1rem;
+		}
+
+		.logo-banner {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1.5rem;
+		}
+
+		.logo-banner img {
+			width: 256px;
+			height: auto;
+		}
+
+		@media (max-width: 500px) {
+			.logo-banner img {
+				width: 128px;
+			}
+
+			.container-screen {
+				padding: 1rem;
+			}
+		}
+
+		.quick-links-container {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.quick-links-list {
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+			width: 100%;
+			max-width: 400px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.sui-button {
+			justify-content: center;
+		}
+	</style>
+</Layout>

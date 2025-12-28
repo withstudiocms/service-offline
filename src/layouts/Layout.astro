@@ -1,0 +1,84 @@
+---
+import "@fontsource-variable/onest/index.css";
+import "@studiocms/ui/css/prose.css";
+import onestWoff2 from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+
+const title = "StudioCMS - The Astro-native CMS for all your needs.";
+const desc =
+    "StudioCMS is the all-in-one content management solution for your next Astro project.";
+
+const ogImageUrl = "https://cdn.studiocms.dev/og.png";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="keywords"
+            content="studiocms, studio cms, headless cms, content management system, open source, open source cms, astro, cms for marketers, cms for developers, cms for enterprises, enterprise cms, astro cms"
+        />
+
+        <title>{title}</title>
+        <meta name="description" content={desc} />
+        <meta name="theme-color" content="#a581f3" />
+
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={desc} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:type" content="website" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={ogImageUrl} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={desc} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:creator" content="withstudiocms" />
+        <meta name="twitter:site" content="withstudiocms" />
+
+        <link
+            rel="icon"
+            href="https://cdn.studiocms.dev/favicon-light.png"
+            type="image/png"
+            media="(prefers-color-scheme: dark)"
+        />
+        <link
+            rel="icon"
+            href="https://cdn.studiocms.dev/favicon-dark.png"
+            type="image/png"
+            media="(prefers-color-scheme: light)"
+        />
+        <link
+            rel="icon"
+            href="https://cdn.studiocms.dev/favicon.svg"
+            type="image/svg+xml"
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+            href={onestWoff2}
+        />
+
+        <style>
+            :root {
+                --font-onest: "Onest Variable", sans-serif;
+            }
+
+            body {
+                margin: 0;
+                font-family: var(--font-onest);
+                background-color: var(--background-step-1);
+                color: var(--text-normal);
+
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+        </style>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
